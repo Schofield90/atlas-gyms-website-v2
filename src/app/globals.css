@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+  --color-atlas-black: #0a0a0a;
+  --color-atlas-charcoal: #141414;
+  --color-atlas-dark: #1a1a1a;
+  --color-atlas-mid: #2a2a2a;
+  --color-atlas-gold: #D4A843;
+  --color-atlas-gold-light: #E8C96A;
+  --color-atlas-gold-dark: #B8922E;
+  --color-atlas-white: #FAFAFA;
+  --color-atlas-gray: #9CA3AF;
+  --color-atlas-gray-light: #D1D5DB;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-atlas-black);
+  color: var(--color-atlas-white);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-atlas-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-atlas-mid);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-atlas-gold);
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-atlas-gold);
+  color: var(--color-atlas-black);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(212, 168, 67, 0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Gold gradient text */
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-atlas-gold-light), var(--color-atlas-gold), var(--color-atlas-gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 168, 67, 0.1);
+}
+
+/* Star rating */
+.star-rating {
+  color: #FBBF24;
+  letter-spacing: 2px;
+}
+
+/* LeadDec form iframe responsive */
+.leaddec-form iframe {
+  width: 100% !important;
+  min-height: 450px;
+  border: none !important;
+  border-radius: 8px;
+}
+
+/* Sticky CTA bar */
+.sticky-cta-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+}
+
+.sticky-cta-bar.visible {
+  transform: translateY(0);
+}
